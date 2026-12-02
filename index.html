@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>David Greenfader | GreenGo Ventures</title>
-<meta name="description" content="David Greenfader and GreenGo Ventures: public-sector and fleet sales for resilient power, project development for waste-to-value, and executive search for energy and infrastructure.">
+<meta name="description" content="GreenGo Ventures, led by David Greenfader. Building markets, partnerships and teams: ventures, human capital and technology for energy and infrastructure companies.">
 <link rel="icon" type="image/png" href="img-greengo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -359,6 +359,19 @@
   .team b { color: var(--ink); font-weight: 600; }
   .eng-card.csi-card { background: linear-gradient(135deg, #12382a 0%, var(--forest-800) 60%); }
   .eng-card .tag { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .06em; color: var(--lime); border: 2px solid rgba(179,230,107,.5); border-radius: 10px; padding: 4px 14px; }
+  .svc .kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--leaf); margin: 0 0 10px; padding: 0; border: 0; }
+  .svc-lede { margin-top: 20px; }
+  .dark .svc { background: var(--forest-800); border-color: var(--forest-700); }
+  .dark .svc h3 { color: var(--snow); }
+  .dark .svc p { color: var(--mist); }
+  .dark .svc .kicker { color: var(--lime); }
+  .dark .svc .how { color: var(--snow); border-top-color: var(--forest-700); }
+  .dark .svc .ico { background: rgba(179,230,107,.12); }
+  .dark .svc .ico svg { stroke: var(--lime); }
+  .svc-meta { margin-top: 28px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px 40px; padding-top: 24px; border-top: 1px solid var(--forest-700); }
+  .svc-meta p { color: var(--mist); font-size: 15.5px; line-height: 1.6; margin: 0; }
+  .svc-meta .kicker { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: var(--lime); margin-bottom: 8px; }
+  @media (max-width: 980px) { .svc-meta { grid-template-columns: 1fr; } }
   @media (max-width: 980px) { .svc-grid { grid-template-columns: 1fr; } }
   .brand b { white-space: nowrap; }
   .nav.solid, .nav { }
@@ -380,7 +393,6 @@
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
     <nav aria-label="Primary">
       <ul id="nav-menu">
-        <li><a href="#engagement">Approach</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#results">Results</a></li>
         <li><a href="#field">In the field</a></li>
@@ -397,12 +409,12 @@
   <section class="hero" aria-labelledby="hero-h">
     <div class="hero-media"><img src="img-hero-dragon-wings-dusk.jpg" alt="" width="1800" height="950" fetchpriority="high"></div>
     <div class="wrap">
-      <div class="byline rise"><img src="img-david-portrait.jpg" alt="" width="660" height="825"><span><strong>David Greenfader</strong> &middot; Public-sector sales since 2012</span></div>
-      <h1 id="hero-h" class="rise d1">Fractional VP of Sales for <em>resilient&nbsp;power.</em></h1>
-      <p class="lede rise d2">He wins public-sector, port and fleet orders for resilient-power and EV-charging companies.</p>
+      <div class="byline rise"><img src="img-david-portrait.jpg" alt="" width="660" height="825"><span><strong>David Greenfader</strong> &middot; GreenGo Ventures &middot; In energy since 2012</span></div>
+      <h1 id="hero-h" class="rise d1">Building markets, partnerships and&nbsp;<em>teams.</em></h1>
+      <p class="lede rise d2">Ventures, human capital and technology for energy and infrastructure companies.</p>
       <div class="cta-row rise d3">
         <a class="btn btn-primary" href="#contact">Schedule a call <span class="arr" aria-hidden="true">&rarr;</span></a>
-        <a class="btn btn-ghost" href="#engagement">How he works</a>
+        <a class="btn btn-ghost" href="#services">How he works</a>
       </div>
       <p class="hero-cap"><span class="live" aria-hidden="true"></span>Dragon Wings, Southern Beams Builds. Current engagement.</p>
     </div>
@@ -438,68 +450,20 @@
     </div>
   </section>
 
-  <section id="engagement" class="band dark approach" aria-labelledby="eng-h">
-    <div class="wrap approach-grid">
-      <div class="approach-copy">
-        <p class="label">Approach</p>
-        <h2 id="eng-h" class="h2">Strategy and delivery</h2>
-        <p class="lede">He builds the plan, then puts the product in front of buyers, financiers and vendors.</p>
-        <p class="terms">A fraction of the cost of a full-time VP of Sales. Terms set on the first call.</p>
-      </div>
 
-      <figure class="hub">
-        <svg viewBox="30 30 540 540" role="img" aria-label="Four overlapping circles, strategy, product, network and delivery, meet at the center, where orders come from.">
-          <defs>
-            <radialGradient id="bub" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stop-color="#b3e66b" stop-opacity=".26"/>
-              <stop offset="70%" stop-color="#5db82f" stop-opacity=".12"/>
-              <stop offset="100%" stop-color="#5db82f" stop-opacity=".05"/>
-            </radialGradient>
-            <radialGradient id="core" cx="50%" cy="45%" r="60%">
-              <stop offset="0%" stop-color="#1b4430"/>
-              <stop offset="100%" stop-color="#06150d"/>
-            </radialGradient>
-          </defs>
-
-          <g class="pulse"><circle cx="300" cy="300" r="62"/></g>
-          <g class="pulse p2"><circle cx="300" cy="300" r="62"/></g>
-
-          <g class="bub b-s"><circle cx="200" cy="200" r="160"/>
-            <text class="t" x="142" y="140">Strategy</text>
-            <text class="s" x="142" y="170">Mapping · Economics</text></g>
-          <g class="bub b-n"><circle cx="400" cy="200" r="160"/>
-            <text class="t" x="452" y="128">Network</text>
-            <text class="s" x="452" y="158">Government · Ports</text>
-            <text class="s" x="452" y="182">Fleets · Financiers</text>
-            <text class="s" x="452" y="206">Vendors</text></g>
-          <g class="bub b-p"><circle cx="200" cy="400" r="160"/>
-            <text class="t" x="150" y="452">Product</text>
-            <text class="s" x="150" y="482">Tech · Distribution</text></g>
-          <g class="bub b-d"><circle cx="400" cy="400" r="160"/>
-            <text class="t" x="450" y="452">Delivery</text>
-            <text class="s" x="450" y="482">Meetings · Pipeline</text></g>
-
-          <path class="flow" d="M214 214 L262 262"/>
-          <path class="flow" d="M386 214 L338 262"/>
-          <path class="flow" d="M214 386 L262 338"/>
-          <path class="flow" d="M386 386 L338 338"/>
-
-          <circle class="core" cx="300" cy="300" r="62"/>
-          <polygon class="bolt" points="306,256 286,290 299,290 293,316 315,280 302,280"/>
-          <text class="o" x="300" y="340">Orders</text>
-        </svg>
-      </figure>
-    </div>
-  </section>
-
-  <section id="services" class="band light" aria-labelledby="svc-h">
+  <section id="services" class="band dark" aria-labelledby="svc-h">
     <div class="wrap">
-      <p class="label">Services</p>
-      <h2 id="svc-h" class="h2 h2-gap">Three ways GreenGo works</h2>
+      <p class="label">What GreenGo brings</p>
+      <h2 id="svc-h" class="h2 h2-gap">Ventures, human capital, technology</h2>
+      <p class="lede svc-lede">He builds the plan, then puts the product in front of buyers, partners and financiers.</p>
       <div class="svc-grid">
-        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="num">01</span><h3>Resilient power sales</h3><p>Fractional VP of Sales for mobile solar, battery storage and EV-charging companies selling to agencies, ports, utilities and fleets.</p><p class="how">Monthly engagement plus commission on orders.</p></article>
-        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span class="num">02</span><h3>Project development</h3><p>Waste-to-value projects assembled around the problem: site, feedstock, technology, buyers and financing, brought together and put on paper.</p><p class="how">Development fees and project participation.</p></article>
-        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><span class="num">03</span><h3>Human capital</h3><p>Executive and technical search for energy and infrastructure companies, drawing on eighteen years in executive search and a network of partner firms.</p><p class="how">Retained, engagement or contingency search.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><p class="kicker">Ventures</p><h3>Project development</h3><p>Waste-to-value and clean-fuel projects assembled around the problem: site, feedstock, technology, offtake and financing partners, brought together and put on paper. Commercial due diligence and technology assessment.</p><p class="how">Development fees and project participation.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><p class="kicker">Human capital</p><h3>Executive search and fractional executives</h3><p>Executive and technical search for energy and infrastructure companies: leadership hires, fractional executives placed from the network, talent mapping and team development. Eighteen years running a search firm, with a network of partner firms.</p><p class="how">Retained, engagement or contingency search.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><p class="kicker">Technology</p><h3>Commercial leadership</h3><p>David runs sales as a part-time VP of Sales for mobile solar, battery storage and EV-charging companies selling to agencies, ports, utilities and fleets. Market entry, strategic partnerships, pilot programs, government procurement and funding pathways.</p><p class="how">Monthly retainer plus commission on orders.</p></article>
+      </div>
+      <div class="svc-meta">
+        <div><p class="kicker">Industries</p><p>Clean energy &middot; Energy storage &middot; EV infrastructure &middot; Transportation &middot; Maritime and ports &middot; Utilities &middot; Waste-to-value &middot; Industrial technologies &middot; Government and infrastructure</p></div>
+        <div><p class="kicker">Engagements</p><p>Advisory retainers &middot; Project-based consulting &middot; Executive search &middot; Fractional executives. Terms set on the first call.</p></div>
       </div>
     </div>
   </section>
@@ -588,12 +552,12 @@
     <div class="wrap bg-grid">
       <figure class="portrait" style="margin:0">
         <img src="img-david-portrait.jpg" alt="David Greenfader" width="660" height="825" loading="lazy">
-        <figcaption><b>David Greenfader</b><span>Founder, GreenGo Ventures</span></figcaption>
+        <figcaption><b>David Greenfader</b><span>President, GreenGo Ventures</span></figcaption>
       </figure>
       <div class="bio">
         <p class="label">Background</p>
         <h2 id="bg-h" class="h2">Where the relationships come from</h2>
-        <p class="lede">Fourteen years in resilient power and EV charging. Eighteen before that in executive search.</p>
+        <p class="lede">More than fifteen years of executive-level commercial leadership in clean energy, advanced transportation and infrastructure. Eighteen before that in executive search.</p>
         <ol class="career" reversed>
           <li>
             <span class="when">From 2023</span>
@@ -641,7 +605,7 @@
           <div class="mailbox">
             <p class="mail-lede">Email David with a line on what you are building. He replies within one business day.</p>
             <a class="btn btn-primary" href="mailto:david@greengoventures.com?subject=Intro%20call%20with%20GreenGo%20Ventures">Email David <span class="arr" aria-hidden="true">&rarr;</span></a>
-            <p class="direct"><span>david@greengoventures.com</span><br><span>424.224.7016</span></p>
+            <p class="direct"><span>david@greengoventures.com</span><br><span>310.486.7500</span></p>
           </div>
         </div>
       </div>
