@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>David Greenfader | GreenGo Ventures</title>
+<meta name="description" content="David Greenfader and GreenGo Ventures: public-sector and fleet sales for resilient power, project development for waste-to-value, and executive search for energy and infrastructure.">
+<link rel="icon" type="image/png" href="img-greengo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Layout concept: a night-shift work site. Deep forest bands for the story, pale sage bands for proof,
+     four overlapping green fields that charge one core for the approach, and the hardware itself carrying the visuals. */
+  :root {
+    color-scheme: dark;
+    --forest-950: #06150d;
+    --forest-900: #0a2016;
+    --forest-800: #0f2c1e;
+    --forest-700: #1b4430;
+    --leaf: #5db82f;
+    --lime: #b3e66b;
+    --sage-50: #f1f4ec;
+    --sage-100: #e2e9da;
+    --sage-300: #c3cfba;
+    --ink: #0b1a12;
+    --ink-soft: #4a5c50;
+    --snow: #f2f7f0;
+    --mist: #aebfb3;
+    --amber: #f0b23b;
+    --display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    --body: "Barlow", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --max: 1240px;
+    --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+    --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+    --ease: cubic-bezier(.2,.7,.2,1);
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--forest-900);
+    color: var(--snow);
+    font-family: var(--body);
+    font-size: 18px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 600; margin: 0; text-wrap: balance; letter-spacing: -0.005em; }
+  p { margin: 0; }
+  :focus-visible { outline: 3px solid var(--lime); outline-offset: 3px; border-radius: 4px; }
+  .light :focus-visible { outline-color: var(--forest-700); }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+  .band { padding-block: clamp(72px, 9vw, 128px); }
+  .light { background: var(--sage-50); color: var(--ink); }
+  .dark { background: var(--forest-900); color: var(--snow); }
+  .label {
+    font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--leaf);
+  }
+  .dark .label { color: var(--lime); }
+  .h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.02; }
+  .lede { font-size: clamp(18px, 1.6vw, 21px); line-height: 1.55; max-width: 60ch; }
+  .dark .lede { color: var(--mist); }
+  .light .lede { color: var(--ink-soft); }
+
+  .skip { position: absolute; left: 16px; top: -80px; z-index: 100; background: var(--lime); color: var(--forest-950); padding: 10px 14px; border-radius: 6px; font-weight: 600; text-decoration: none; }
+  .skip:focus { top: 12px; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: var(--display); font-weight: 600; font-size: 17px; letter-spacing: .02em;
+    padding: 15px 24px; border-radius: 999px; text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: transform .25s var(--ease), background-color .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease);
+    white-space: nowrap;
+  }
+  .btn-primary { background: var(--leaf); color: var(--forest-950); }
+  .btn-primary:hover { background: var(--lime); transform: translateY(-1px); }
+  .btn-ghost { border-color: rgba(242,247,240,.35); color: var(--snow); background: transparent; }
+  .btn-ghost:hover { border-color: var(--snow); background: rgba(242,247,240,.06); }
+  .btn .arr { transition: transform .25s var(--ease); }
+  .btn:hover .arr { transform: translateX(3px); }
+
+  /* Review banner (delete before launch) */
+  .proto { background: var(--amber); color: #2a1d00; font-size: 13.5px; font-weight: 500; text-align: center; padding: 7px var(--gutter-r) 7px var(--gutter-l); position: relative; z-index: 30; }
+  .ph { background: rgba(240,178,59,.22); color: inherit; box-shadow: inset 0 -2px 0 var(--amber); padding: 0 4px; border-radius: 3px; }
+
+  /* Nav */
+  .nav {
+    position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+    transition: background-color .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s;
+    border-bottom: 1px solid transparent;
+    margin-bottom: -76px;
+  }
+  .nav.solid { background: rgba(6,21,13,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom-color: rgba(242,247,240,.08); }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 20px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--snow); }
+  .brand img { height: 30px; width: auto; }
+  .brand b { font-family: var(--display); font-weight: 600; font-size: 21px; letter-spacing: .01em; line-height: 1; }
+  .brand small { display: block; font-size: 11.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); margin-top: 4px; font-weight: 500; }
+  .nav ul { display: flex; align-items: center; gap: 30px; list-style: none; margin: 0; padding: 0; }
+  .nav ul a:not(.btn) { color: var(--mist); text-decoration: none; font-weight: 500; font-size: 15.5px; transition: color .2s; }
+  .nav ul a:not(.btn):hover { color: var(--snow); }
+  .nav .btn { padding: 11px 18px; font-size: 15.5px; }
+  .menu-btn { display: none; background: transparent; border: 1px solid rgba(242,247,240,.3); color: var(--snow); border-radius: 999px; padding: 9px 14px; font: 600 14px var(--display); letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  @media (max-width: 880px) {
+    .menu-btn { display: inline-block; }
+    .nav ul { display: none; position: absolute; left: 0; right: 0; top: 76px; flex-direction: column; align-items: stretch; gap: 0;
+      background: var(--forest-950); padding: 8px var(--gutter-r) 20px var(--gutter-l); border-bottom: 1px solid rgba(242,247,240,.1); }
+    .nav ul.open { display: flex; }
+    .nav ul li { border-top: 1px solid rgba(242,247,240,.08); }
+    .nav ul li:first-child { border-top: 0; }
+    .nav ul a:not(.btn) { display: block; padding: 15px 2px; font-size: 18px; }
+    .nav ul .btn { margin-top: 14px; justify-content: center; width: 100%; }
+  }
+
+  /* Hero */
+  .hero { position: relative; isolation: isolate; overflow: hidden; background: var(--forest-950); }
+  .hero-media { position: absolute; inset: 0; z-index: -2; }
+  .hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; animation: drift 26s var(--ease) infinite alternate; transform-origin: 70% 60%; }
+  @keyframes drift { from { transform: scale(1.02); } to { transform: scale(1.1) translateX(-1.5%); } }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(6,21,13,.97) 0%, rgba(6,21,13,.9) 30%, rgba(6,21,13,.45) 58%, rgba(6,21,13,.05) 80%),
+      linear-gradient(0deg, rgba(6,21,13,.9) 0%, rgba(6,21,13,0) 38%),
+      linear-gradient(180deg, rgba(6,21,13,.7) 0%, rgba(6,21,13,0) 22%);
+  }
+  .hero .wrap { padding-top: clamp(124px, 12.5vw, 168px); padding-bottom: clamp(48px, 5.5vw, 76px); }
+  .byline { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+  .byline img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid rgba(179,230,107,.6); }
+  .byline span { font-family: var(--display); font-weight: 500; font-size: 17px; letter-spacing: .04em; color: var(--mist); }
+  .byline strong { color: var(--snow); font-weight: 600; }
+  .hero h1 { font-size: clamp(50px, 6.8vw, 96px); line-height: .92; font-weight: 600; max-width: 11.5ch; letter-spacing: -0.015em; }
+  .hero h1 em { font-style: normal; color: var(--lime); }
+  .hero .lede { margin-top: 28px; color: #d3dfd6; max-width: 46ch; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+  .hero-cap { position: absolute; right: var(--gutter-r); bottom: 22px; font-size: 13px; color: rgba(242,247,240,.75); display: flex; align-items: center; gap: 8px; max-width: 46ch; text-align: right; }
+  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 0 0 rgba(179,230,107,.6); animation: pulse 2.4s infinite; flex: none; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(179,230,107,.55); } 70% { box-shadow: 0 0 0 9px rgba(179,230,107,0); } 100% { box-shadow: 0 0 0 0 rgba(179,230,107,0); } }
+  .rise { animation: rise .9s var(--ease) both; }
+  .rise.d1 { animation-delay: .08s; } .rise.d2 { animation-delay: .18s; } .rise.d3 { animation-delay: .28s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @media (max-width: 720px) {
+    .hero::before { background: linear-gradient(0deg, rgba(6,21,13,.98) 0%, rgba(6,21,13,.82) 55%, rgba(6,21,13,.55) 100%); }
+    .hero-media img { object-position: 62% 50%; }
+    .hero-cap { position: static; text-align: left; margin-top: 40px; padding: 0; }
+  }
+
+  /* Logo conveyor */
+  .belt { background: var(--sage-50); color: var(--ink); border-bottom: 1px solid var(--sage-100); }
+  .belt .wrap { display: grid; grid-template-columns: 180px 1fr; align-items: center; gap: 28px; padding-block: 30px; }
+  .belt .label { color: var(--ink-soft); line-height: 1.35; }
+  .track { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .rail { display: flex; align-items: center; gap: 64px; width: max-content; animation: belt 48s linear infinite; padding-block: 6px; }
+  .track:hover .rail { animation-play-state: paused; }
+  @keyframes belt { to { transform: translateX(calc(-50% - 32px)); } }
+  .rail img { height: calc(var(--h, 40px) * 1.08); width: auto; max-width: none; filter: grayscale(1) contrast(1.1); opacity: .7; transition: filter .3s, opacity .3s; }
+  .rail img:hover { filter: none; opacity: 1; }
+  @media (max-width: 720px) {
+    .belt .wrap { grid-template-columns: 1fr; gap: 14px; padding-block: 24px; }
+    .rail { gap: 44px; animation-duration: 36s; }
+    .rail img { height: calc(var(--h, 40px) * .82); }
+  }
+
+  /* Approach hub */
+  .h2-gap { margin-top: 18px; max-width: 20ch; }
+  .approach-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .approach-copy .h2 { margin-top: 18px; }
+  .approach-copy .lede { margin-top: 20px; max-width: 34ch; }
+  .approach .terms { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--forest-700); color: var(--mist); font-size: 15.5px; max-width: 40ch; }
+  .hub { margin: 0; max-width: 600px; width: 100%; justify-self: center; }
+  .hub svg { display: block; width: 100%; height: auto; overflow: visible; }
+  .hub .bub circle { fill: url(#bub); stroke: rgba(179,230,107,.42); stroke-width: 1.5; mix-blend-mode: screen; transition: stroke .3s, stroke-width .3s; }
+  .hub .bub:hover circle { stroke: var(--lime); stroke-width: 2.5; }
+  .hub .bub { animation: draw 7s ease-in-out infinite alternate; transform-box: view-box; }
+  .hub .b-s { --dx: 7px; --dy: 7px; } .hub .b-n { --dx: -7px; --dy: 7px; animation-delay: -1.7s; }
+  .hub .b-p { --dx: 7px; --dy: -7px; animation-delay: -3.4s; } .hub .b-d { --dx: -7px; --dy: -7px; animation-delay: -5.1s; }
+  @keyframes draw { from { transform: translate(0, 0); } to { transform: translate(var(--dx), var(--dy)); } }
+  .hub .t { font-family: var(--display); font-weight: 600; font-size: 31px; fill: var(--snow); text-anchor: middle; letter-spacing: .01em; }
+  .hub .s { font-family: var(--body); font-weight: 500; font-size: 18.5px; fill: var(--mist); text-anchor: middle; }
+  .hub .o { font-family: var(--display); font-weight: 700; font-size: 19px; fill: var(--lime); text-anchor: middle; letter-spacing: .06em; text-transform: uppercase; }
+  .hub .core { fill: url(#core); stroke: var(--lime); stroke-width: 2.5; }
+  .hub .bolt { fill: var(--lime); }
+  .hub .flow { stroke: var(--lime); stroke-width: 3; stroke-linecap: round; fill: none; stroke-dasharray: 2 12; animation: flow 1.1s linear infinite; opacity: .9; }
+  @keyframes flow { to { stroke-dashoffset: -14; } }
+  .hub .pulse circle { fill: none; stroke: var(--lime); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ring 3.2s ease-out infinite; opacity: 0; }
+  .hub .pulse.p2 circle { animation-delay: 1.6s; }
+  @keyframes ring { 0% { transform: scale(1); opacity: .7; } 100% { transform: scale(2.6); opacity: 0; } }
+  .hub:not(.on) .bub, .hub:not(.on) .flow, .hub:not(.on) .pulse circle { animation-play-state: paused; }
+
+  /* Field gallery */
+  .bento { margin-top: clamp(40px, 5vw, 60px); display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(170px, 17vw, 250px); gap: 12px; }
+  .tile { position: relative; overflow: hidden; border-radius: 14px; background: var(--forest-800); cursor: zoom-in; border: 0; padding: 0; color: inherit; font: inherit; text-align: left; }
+  .tile img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease), filter .6s; filter: saturate(.92); }
+  .tile:hover img, .tile:focus-visible img { transform: scale(1.05); filter: saturate(1.05); }
+  .tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,21,13,.88) 0%, rgba(6,21,13,0) 48%); pointer-events: none; }
+  .tile figcaption, .tile .cap { position: absolute; left: 18px; right: 18px; bottom: 15px; z-index: 1; font-size: 14.5px; line-height: 1.35; color: var(--snow); }
+  .tile .cap b { display: block; font-family: var(--display); font-weight: 600; font-size: 19px; letter-spacing: .01em; }
+  .tile .cap i { font-style: normal; color: var(--mist); }
+  .t-a { grid-column: span 2; grid-row: span 2; }
+  .t-a img { object-position: 45% 35%; }
+  .t-e img { object-position: 50% 78%; }
+  .t-b { grid-column: span 2; }
+  .t-e, .t-f { grid-column: span 2; }
+
+  .now { margin-top: clamp(56px, 7vw, 88px); }
+  .now-head { display: flex; align-items: center; gap: 12px; }
+  .now-grid { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .eng-card { position: relative; overflow: hidden; border-radius: 18px; background: var(--forest-800); border: 1px solid var(--forest-700); padding: 30px 30px 32px; min-height: 300px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; isolation: isolate; }
+  .eng-card .logo { align-self: flex-start; height: 34px; width: auto; filter: brightness(0) invert(1); opacity: .95; }
+  .eng-card .logo.dw { filter: none; height: 30px; }
+  .eng-card .plate { align-self: flex-start; background: #fff; border-radius: 12px; padding: 10px 14px; display: inline-flex; }
+  .eng-card .plate img { height: 50px; width: auto; }
+  .eng-card h3 { font-size: 26px; line-height: 1.1; }
+  .eng-card p { color: var(--mist); margin-top: 8px; font-size: 17px; max-width: 28ch; }
+  .eng-card .art { position: absolute; z-index: -2; pointer-events: none; transition: transform 1s var(--ease); }
+  .eng-card:hover .art { transform: translateX(-10px); }
+  .eng-card .art.truck { right: -36px; bottom: 10px; width: 52%; max-width: 380px; opacity: .95; }
+  .eng-card .art.wings { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; opacity: .7; }
+  .eng-card.wings-card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(10,32,22,.92) 0%, rgba(10,32,22,.72) 45%, rgba(10,32,22,.1) 100%); }
+
+  /* Results */
+  .results-grid { margin-top: clamp(40px, 5vw, 60px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .deal { background: #fff; border: 1px solid var(--sage-100); border-radius: 18px; padding: 30px 28px; display: grid; grid-template-rows: 64px auto 1fr; gap: 18px; transition: transform .3s var(--ease), box-shadow .3s; min-width: 0; }
+  .deal:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(11,26,18,.35); }
+  .deal .logo-slot { display: flex; align-items: center; }
+  .deal .logo-slot img { height: var(--h, 44px); width: auto; filter: grayscale(1); opacity: .8; transition: filter .3s, opacity .3s; }
+  .deal:hover .logo-slot img { filter: none; opacity: 1; }
+  .deal h3 { font-size: 24px; line-height: 1.1; color: var(--ink); }
+  .deal .sit { color: var(--ink-soft); font-size: 16.5px; margin-top: 8px; }
+  .deal .out { border-top: 1px solid var(--sage-100); padding-top: 16px; font-size: 16.5px; color: var(--ink); align-self: end; }
+  .deal .out::before { content: "Outcome"; display: block; font-family: var(--display); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--leaf); margin-bottom: 6px; }
+
+  /* Background */
+  .bg-grid { display: grid; grid-template-columns: minmax(260px, 420px) 1fr; gap: clamp(40px, 6vw, 96px); align-items: start; }
+  .portrait { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 5; max-width: 100%; background: var(--sage-100); position: sticky; top: 110px; color: var(--snow); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .portrait::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(6,21,13,.75) 0%, rgba(6,21,13,0) 40%), linear-gradient(135deg, rgba(93,184,47,.16), rgba(93,184,47,0) 50%); }
+  .portrait figcaption { position: absolute; left: 22px; bottom: 18px; z-index: 1; }
+  .portrait figcaption b { display: block; font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.1; }
+  .portrait figcaption span { color: #d3dfd6; font-size: 15px; }
+  .bio .h2 { margin-top: 18px; }
+  .bio .lede { margin-top: 20px; }
+  .career { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--sage-300); }
+  .career li { display: grid; grid-template-columns: 150px 1fr; gap: 6px 28px; padding: 22px 0; border-bottom: 1px solid var(--sage-300); align-items: start; }
+  .career .when { font-family: var(--display); font-weight: 600; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--leaf); padding-top: 4px; }
+  .career .co { display: flex; align-items: center; gap: 14px; min-height: 30px; flex-wrap: wrap; }
+  .career .co img { height: var(--h, 24px); width: auto; filter: brightness(0); opacity: .82; }
+  .career .co b { font-family: var(--display); font-weight: 600; font-size: 22px; line-height: 1.1; color: var(--ink); }
+  .career .role { color: var(--ink); font-weight: 500; margin-top: 6px; font-size: 17px; }
+  .career p { color: var(--ink-soft); font-size: 16.5px; margin-top: 4px; max-width: 60ch; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+  .chip { border: 1px solid var(--sage-300); border-radius: 999px; padding: 7px 14px; font-size: 14.5px; color: var(--ink-soft); }
+  .quote { margin: 40px 0 0; padding: 26px 28px; border-radius: 18px; background: #fff; border: 1px solid var(--sage-100); color: var(--ink); }
+  .quote p { font-family: var(--display); font-weight: 500; font-size: clamp(22px, 2.2vw, 28px); line-height: 1.3; }
+  .quote cite { display: block; margin-top: 14px; font-style: normal; color: var(--ink-soft); font-size: 15px; }
+
+  /* Contact */
+  .contact { background: radial-gradient(120% 90% at 85% 0%, rgba(93,184,47,.22), rgba(93,184,47,0) 55%), var(--forest-950); }
+  .contact-head { max-width: 760px; }
+  .contact-head .h2 { margin-top: 18px; }
+  .contact-head .lede { margin-top: 18px; }
+  .contact-grid { margin-top: clamp(40px, 5vw, 56px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+  .contact.solo .wrap { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .contact.solo .contact-grid { margin-top: 0; grid-template-columns: 1fr; }
+  @media (max-width: 980px) { .contact.solo .wrap { grid-template-columns: 1fr; } }
+  .panel { background: var(--forest-800); border: 1px solid var(--forest-700); border-radius: 20px; padding: 28px; min-width: 0; }
+  .cal-h { display: flex; justify-content: space-between; font-family: var(--display); font-weight: 600; font-size: 18px; margin-bottom: 16px; }
+  .cal-h span:last-child { color: var(--mist); font-weight: 500; font-size: 15px; }
+  .cal .grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+  .cal .grid span { height: 40px; display: grid; place-items: center; font-size: 14px; color: var(--mist); border-radius: 10px; }
+  .cal .grid span.dow { font-family: var(--display); font-weight: 600; font-size: 12.5px; letter-spacing: .1em; color: rgba(174,191,179,.7); height: 26px; }
+  .cal .grid span.on { background: rgba(93,184,47,.16); color: var(--lime); font-weight: 600; }
+  .cal .grid span.sel { background: var(--leaf); color: var(--forest-950); font-weight: 700; }
+  .cal .slots { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
+  .cal .slots span { border: 1px solid var(--forest-700); color: var(--snow); border-radius: 999px; padding: 8px 14px; font-size: 14.5px; }
+  .cal .slots span:first-child { border-color: var(--leaf); color: var(--lime); }
+  .cal .note { font-size: 14px; color: var(--mist); margin-top: 16px; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-family: var(--display); font-weight: 600; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--mist); margin-bottom: 7px; }
+  input[type="text"], input[type="email"], textarea {
+    width: 100%; font: inherit; font-size: 17px; color: var(--snow); background: var(--forest-900);
+    border: 1px solid var(--forest-700); border-radius: 12px; padding: 13px 14px; transition: border-color .2s;
+  }
+  input:focus-visible, textarea:focus-visible { border-color: var(--lime); outline: none; box-shadow: 0 0 0 3px rgba(179,230,107,.25); }
+  textarea { min-height: 120px; resize: vertical; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+  .direct { font-size: 15.5px; color: var(--mist); line-height: 1.5; }
+  .direct span { color: var(--snow); user-select: all; }
+  .form-note { margin-top: 14px; font-size: 14.5px; color: var(--lime); }
+
+  /* Footer */
+  footer { background: var(--forest-950); color: var(--mist); font-size: 14.5px; border-top: 1px solid rgba(242,247,240,.06); }
+  footer .wrap { padding-block: 36px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px 32px; align-items: center; }
+  footer .fbrand { display: flex; align-items: center; gap: 12px; color: var(--snow); font-family: var(--display); font-weight: 600; font-size: 19px; }
+  footer .fbrand img { height: 30px; width: auto; }
+  footer a { color: var(--snow); }
+  footer .credits { grid-column: 1 / -1; font-size: 12.5px; color: rgba(174,191,179,.7); }
+
+  /* Lightbox */
+  .lb { position: fixed; inset: 0; z-index: 50; background: rgba(4,12,8,.94); display: grid; grid-template-rows: 1fr auto; padding: calc(56px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+  .lb img { max-width: 100%; max-height: 100%; margin: auto; object-fit: contain; border-radius: 8px; min-height: 0; }
+  .lb p { text-align: center; color: var(--mist); font-size: 15px; padding-top: 14px; }
+  .lb button { position: absolute; background: rgba(242,247,240,.08); color: var(--snow); border: 1px solid rgba(242,247,240,.2); border-radius: 999px; width: 46px; height: 46px; font-size: 20px; cursor: pointer; display: grid; place-items: center; }
+  .lb .x { top: calc(12px + env(safe-area-inset-top, 0px)); right: max(16px, env(safe-area-inset-right, 0px)); }
+  .lb .prev { left: max(16px, env(safe-area-inset-left, 0px)); top: 50%; }
+  .lb .next { right: max(16px, env(safe-area-inset-right, 0px)); top: 50%; }
+
+  /* Responsive */
+  @media (max-width: 980px) {
+    .approach-grid, .bg-grid, .contact-grid { grid-template-columns: 1fr; }
+    .results-grid { grid-template-columns: 1fr; }
+    .portrait { position: relative; top: 0; max-width: 420px; }
+  }
+  @media (max-width: 760px) {
+    .bento { grid-template-columns: 1fr 1fr; grid-auto-rows: 180px; }
+    .t-a { grid-column: span 2; grid-row: span 2; }
+    .t-b, .t-e, .t-f { grid-column: span 2; }
+    .now-grid { grid-template-columns: 1fr; }
+    .eng-card { min-height: 340px; }
+    .eng-card .art.truck { width: 48%; top: 22px; bottom: auto; right: -14px; }
+    .career li { grid-template-columns: 1fr; }
+    footer .wrap { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .btn { width: 100%; justify-content: center; }
+    .nav .btn { width: auto; }
+    .hero h1 { font-size: 48px; }
+    .tile .cap b { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .rail { flex-wrap: wrap; width: auto; justify-content: center; gap: 28px 44px; }
+    .rail [aria-hidden="true"] { display: none; }
+  }
+
+  .svc-grid { margin-top: clamp(40px, 5vw, 60px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .svc { position: relative; background: #fff; border: 1px solid var(--sage-100); border-radius: 18px; padding: 34px 30px 30px; min-width: 0; overflow: hidden; transition: transform .3s var(--ease), box-shadow .3s; }
+  .svc::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: linear-gradient(90deg, var(--leaf), var(--lime)); }
+  .svc:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(11,26,18,.35); }
+  .svc .num { font-family: var(--display); font-weight: 700; font-size: 15px; letter-spacing: .14em; color: var(--leaf); margin-bottom: 14px; display: block; }
+  .svc .ico { width: 44px; height: 44px; border-radius: 12px; background: rgba(93,184,47,.12); display: grid; place-items: center; margin-bottom: 18px; }
+  .svc .ico svg { width: 24px; height: 24px; stroke: var(--forest-700); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .eng-card .batt { position: absolute; right: 28px; top: 50%; transform: translateY(-50%); width: 46%; max-width: 260px; opacity: .9; z-index: -1; }
+  .svc h3 { font-size: 26px; line-height: 1.1; color: var(--ink); }
+  .svc p { color: var(--ink-soft); font-size: 16.5px; margin-top: 10px; }
+  .svc .how { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--sage-100); font-size: 15px; color: var(--ink); }
+  #results { border-top: 1px solid var(--sage-100); }
+  .team { margin-top: 22px; font-size: 16px; color: var(--ink-soft); }
+  .team b { color: var(--ink); font-weight: 600; }
+  .eng-card.csi-card { background: linear-gradient(135deg, #12382a 0%, var(--forest-800) 60%); }
+  .eng-card .tag { align-self: flex-start; font-family: var(--display); font-weight: 700; font-size: 30px; letter-spacing: .06em; color: var(--lime); border: 2px solid rgba(179,230,107,.5); border-radius: 10px; padding: 4px 14px; }
+  @media (max-width: 980px) { .svc-grid { grid-template-columns: 1fr; } }
+  .brand b { white-space: nowrap; }
+  .nav.solid, .nav { }
+  @media (max-width: 760px) { .eng-card .batt { width: 120px; top: 30px; right: 22px; transform: none; } }
+  @media (max-width: 420px) { .brand b { font-size: 18px; } .brand small { font-size: 10px; letter-spacing: .12em; } .brand img { height: 26px; } .brand { gap: 10px; } }
+  .mailbox { display: grid; gap: 18px; justify-items: start; }
+  .mail-lede { color: var(--mist); font-size: 17px; max-width: 40ch; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="David Greenfader, GreenGo Ventures, home">
+      <img src="img-greengo-mark.png" alt="" width="257" height="168">
+      <span><b>David Greenfader</b><small>GreenGo Ventures</small></span>
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav-menu">Menu</button>
+    <nav aria-label="Primary">
+      <ul id="nav-menu">
+        <li><a href="#engagement">Approach</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#field">In the field</a></li>
+        <li><a href="#background">Background</a></li>
+        <li><a class="btn btn-primary" href="#contact">Schedule a call</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-media"><img src="img-hero-dragon-wings-dusk.jpg" alt="" width="1800" height="950" fetchpriority="high"></div>
+    <div class="wrap">
+      <div class="byline rise"><img src="img-david-portrait.jpg" alt="" width="660" height="825"><span><strong>David Greenfader</strong> &middot; Public-sector sales since 2012</span></div>
+      <h1 id="hero-h" class="rise d1">Fractional VP of Sales for <em>resilient&nbsp;power.</em></h1>
+      <p class="lede rise d2">He wins public-sector, port and fleet orders for resilient-power and EV-charging companies.</p>
+      <div class="cta-row rise d3">
+        <a class="btn btn-primary" href="#contact">Schedule a call <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#engagement">How he works</a>
+      </div>
+      <p class="hero-cap"><span class="live" aria-hidden="true"></span>Dragon Wings, Southern Beams Builds. Current engagement.</p>
+    </div>
+  </section>
+
+  <section class="belt" aria-label="Buyers and partners">
+    <div class="wrap">
+      <p class="label">Buyers and partners</p>
+      <div class="track">
+        <div class="rail">
+          <img src="logos-nyc-dcas.png" alt="New York City Department of Citywide Administrative Services" style="--h:34px" width="220" height="56">
+          <img src="logos-dgs.png" alt="California Department of General Services" style="--h:38px" width="158" height="75">
+          <img src="logos-caltrans.png" alt="Caltrans" style="--h:28px" width="340" height="51">
+          <img src="logos-cal-emsa.png" alt="California Emergency Medical Services Authority" style="--h:40px" width="642" height="160">
+          <img src="logos-fema.png" alt="FEMA" style="--h:50px" width="154" height="142">
+          <img src="logos-fcrta.png" alt="Fresno County Rural Transit Agency" style="--h:52px" width="200" height="200">
+          <img src="logos-lge.png" alt="LG&amp;E" style="--h:34px" width="156" height="73">
+          <img src="logos-volvo.png" alt="Volvo" style="--h:48px" width="185" height="192">
+          <img src="logos-walmart.png" alt="Walmart" style="--h:50px" width="141" height="179">
+          <span aria-hidden="true" style="display:contents">
+          <img src="logos-nyc-dcas.png" alt="" style="--h:34px" width="220" height="56">
+          <img src="logos-dgs.png" alt="" style="--h:38px" width="158" height="75">
+          <img src="logos-caltrans.png" alt="" style="--h:28px" width="340" height="51">
+          <img src="logos-cal-emsa.png" alt="" style="--h:40px" width="642" height="160">
+          <img src="logos-fema.png" alt="" style="--h:50px" width="154" height="142">
+          <img src="logos-fcrta.png" alt="" style="--h:52px" width="200" height="200">
+          <img src="logos-lge.png" alt="" style="--h:34px" width="156" height="73">
+          <img src="logos-volvo.png" alt="" style="--h:48px" width="185" height="192">
+          <img src="logos-walmart.png" alt="" style="--h:50px" width="141" height="179">
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="engagement" class="band dark approach" aria-labelledby="eng-h">
+    <div class="wrap approach-grid">
+      <div class="approach-copy">
+        <p class="label">Approach</p>
+        <h2 id="eng-h" class="h2">Strategy and delivery</h2>
+        <p class="lede">He builds the plan, then puts the product in front of buyers, financiers and vendors.</p>
+        <p class="terms">A fraction of the cost of a full-time VP of Sales. Terms set on the first call.</p>
+      </div>
+
+      <figure class="hub">
+        <svg viewBox="30 30 540 540" role="img" aria-label="Four overlapping circles, strategy, product, network and delivery, meet at the center, where orders come from.">
+          <defs>
+            <radialGradient id="bub" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#b3e66b" stop-opacity=".26"/>
+              <stop offset="70%" stop-color="#5db82f" stop-opacity=".12"/>
+              <stop offset="100%" stop-color="#5db82f" stop-opacity=".05"/>
+            </radialGradient>
+            <radialGradient id="core" cx="50%" cy="45%" r="60%">
+              <stop offset="0%" stop-color="#1b4430"/>
+              <stop offset="100%" stop-color="#06150d"/>
+            </radialGradient>
+          </defs>
+
+          <g class="pulse"><circle cx="300" cy="300" r="62"/></g>
+          <g class="pulse p2"><circle cx="300" cy="300" r="62"/></g>
+
+          <g class="bub b-s"><circle cx="200" cy="200" r="160"/>
+            <text class="t" x="142" y="140">Strategy</text>
+            <text class="s" x="142" y="170">Mapping · Economics</text></g>
+          <g class="bub b-n"><circle cx="400" cy="200" r="160"/>
+            <text class="t" x="452" y="128">Network</text>
+            <text class="s" x="452" y="158">Government · Ports</text>
+            <text class="s" x="452" y="182">Fleets · Financiers</text>
+            <text class="s" x="452" y="206">Vendors</text></g>
+          <g class="bub b-p"><circle cx="200" cy="400" r="160"/>
+            <text class="t" x="150" y="452">Product</text>
+            <text class="s" x="150" y="482">Tech · Distribution</text></g>
+          <g class="bub b-d"><circle cx="400" cy="400" r="160"/>
+            <text class="t" x="450" y="452">Delivery</text>
+            <text class="s" x="450" y="482">Meetings · Pipeline</text></g>
+
+          <path class="flow" d="M214 214 L262 262"/>
+          <path class="flow" d="M386 214 L338 262"/>
+          <path class="flow" d="M214 386 L262 338"/>
+          <path class="flow" d="M386 386 L338 338"/>
+
+          <circle class="core" cx="300" cy="300" r="62"/>
+          <polygon class="bolt" points="306,256 286,290 299,290 293,316 315,280 302,280"/>
+          <text class="o" x="300" y="340">Orders</text>
+        </svg>
+      </figure>
+    </div>
+  </section>
+
+  <section id="services" class="band light" aria-labelledby="svc-h">
+    <div class="wrap">
+      <p class="label">Services</p>
+      <h2 id="svc-h" class="h2 h2-gap">Three ways GreenGo works</h2>
+      <div class="svc-grid">
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span class="num">01</span><h3>Resilient power sales</h3><p>Fractional VP of Sales for mobile solar, battery storage and EV-charging companies selling to agencies, ports, utilities and fleets.</p><p class="how">Monthly engagement plus commission on orders.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><span class="num">02</span><h3>Project development</h3><p>Waste-to-value projects assembled around the problem: site, feedstock, technology, buyers and financing, brought together and put on paper.</p><p class="how">Development fees and project participation.</p></article>
+        <article class="svc"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.2c3 .2 5.5 2.6 5.5 5.8"/></svg></span><span class="num">03</span><h3>Human capital</h3><p>Executive and technical search for energy and infrastructure companies, drawing on eighteen years in executive search and a network of partner firms.</p><p class="how">Retained, engagement or contingency search.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="results" class="band light" aria-labelledby="results-h">
+    <div class="wrap">
+      <p class="label">Selected results</p>
+      <h2 id="results-h" class="h2 h2-gap">From first meeting to deployment</h2>
+      <div class="results-grid">
+        <article class="deal">
+          <div class="logo-slot"><img src="logos-cal-emsa.png" alt="" style="--h:52px" width="642" height="160"></div>
+          <div><h3>CAL-EMSA</h3><p class="sit">EV charging and backup power for first-responder sites with no grid.</p></div>
+          <p class="out">Field tests with first-responder crews led to a purchase of off-grid solar chargers.</p>
+        </article>
+        <article class="deal">
+          <div class="logo-slot"><img src="logos-caltrans.png" alt="" style="--h:30px" width="340" height="51"></div>
+          <div><h3>Caltrans</h3><p class="sit">Remote rest areas with no EV charging and no practical way to trench power.</p></div>
+          <p class="out">Off-grid solar chargers at remote rest areas, with no grid construction.</p>
+        </article>
+        <article class="deal">
+          <div class="logo-slot"><img src="logos-walmart.png" alt="" style="--h:52px" width="141" height="179"></div>
+          <div><h3>Walmart distribution center</h3><p class="sit">Electric yard tractors lost hours each shift to plug-in charging.</p></div>
+          <p class="out">First-of-its-kind in-ground wireless charging. The fleet charges without a plug.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="field" class="band dark" aria-labelledby="field-h">
+    <div class="wrap">
+      <p class="label">In the field</p>
+      <h2 id="field-h" class="h2 h2-gap">On site with the buyers</h2>
+
+      <div class="bento" id="gallery">
+        <button class="tile t-a" type="button" data-full="img-gallery-demo-sacramento-dgs.jpg" data-cap="David Greenfader with Brent Jamison, Chief of Interoperations at California DGS, at a Dragon Wings demo in Sacramento.">
+          <img src="img-gallery-demo-sacramento-dgs.jpg" alt="David Greenfader and Brent Jamison of California DGS in front of a Dragon Wings solar generator" width="1600" height="1200" loading="lazy">
+          <span class="cap"><b>Sacramento demo</b><i>With Brent Jamison, California DGS</i></span>
+        </button>
+        <button class="tile t-b" type="button" data-full="img-gallery-demo-day-crowd.jpg" data-cap="A GreenGo-hosted demo day.">
+          <img src="img-gallery-demo-day-crowd.jpg" alt="A group of attendees at a GreenGo-hosted demo event on a port lot at sunset" width="1600" height="1200" loading="lazy">
+          <span class="cap"><b>Demo day</b><i>GreenGo-hosted</i></span>
+        </button>
+        <button class="tile t-c" type="button" data-full="img-gallery-demo-port-oakland.jpg" data-cap="Port of Oakland demo with Caltrans.">
+          <img src="img-gallery-demo-port-oakland.jpg" alt="Dragon Wings deployed at the Port of Oakland with a Caltrans vehicle" width="640" height="480" loading="lazy">
+          <span class="cap"><b>Port of Oakland</b><i>With Caltrans</i></span>
+        </button>
+        <button class="tile t-d" type="button" data-full="img-gallery-briefing-room.jpg" data-cap="A GreenGo-hosted briefing.">
+          <img src="img-gallery-briefing-room.jpg" alt="Attendees around a conference table at a GreenGo-hosted briefing" width="767" height="432" loading="lazy">
+          <span class="cap"><b>Briefing</b><i>GreenGo-hosted</i></span>
+        </button>
+        <button class="tile t-e" type="button" data-full="img-gallery-dragon-wings-work-site.jpg" data-cap="Dragon Wings, folded for transport on a work site. Southern Beams Builds.">
+          <img src="img-gallery-dragon-wings-work-site.jpg" alt="Dragon Wings solar generator folded on a shipping container at a work site, next to a pickup and a portable generator" width="1800" height="1012" loading="lazy">
+          <span class="cap"><b>Dragon Wings</b><i>On a work site</i></span>
+        </button>
+        <button class="tile t-f" type="button" data-full="img-gallery-ev-arc-highway.jpg" data-cap="EV ARC solar DC fast charging on a California highway. Envision Solar, now Beam Global. Photo: Mavila97, CC BY-SA 4.0.">
+          <img src="img-gallery-ev-arc-highway.jpg" alt="Envision Solar EV ARC solar canopies beside a DC fast charger on a California highway" width="1600" height="1200" loading="lazy">
+          <span class="cap"><b>EV ARC</b><i>California highway</i></span>
+        </button>
+      </div>
+
+      <div class="now" id="current">
+        <div class="now-head"><span class="live" aria-hidden="true"></span><p class="label">Current engagements</p></div>
+        <div class="now-grid">
+          <article class="eng-card wings-card">
+            <img class="art wings" src="img-gallery-dragon-wings-horizon.jpg" alt="" width="2000" height="1236" loading="lazy">
+            <img class="logo dw" src="logos-dragon-wings.png" alt="Dragon Wings" width="816" height="120">
+            <div>
+              <h3>Southern Beams Builds</h3>
+              <p>Mobile solar generators. Public-sector and fleet sales, California.</p>
+            </div>
+          </article>
+          <article class="eng-card csi-card">
+            <svg class="batt" viewBox="0 0 220 120" aria-hidden="true"><rect x="6" y="14" width="190" height="92" rx="14" fill="none" stroke="#b3e66b" stroke-opacity=".55" stroke-width="5"/><rect x="198" y="44" width="16" height="32" rx="5" fill="#b3e66b" fill-opacity=".55"/><rect x="20" y="28" width="38" height="64" rx="6" fill="#5db82f"/><rect x="66" y="28" width="38" height="64" rx="6" fill="#5db82f"/><rect x="112" y="28" width="38" height="64" rx="6" fill="#5db82f" fill-opacity=".75"/><rect x="158" y="28" width="26" height="64" rx="6" fill="#5db82f" fill-opacity=".3"/></svg>
+            <span class="tag">CSI</span>
+            <div>
+              <h3>Coulomb Solutions</h3>
+              <p>Mobile battery energy storage. Utility, port and airport sales, California.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="background" class="band light" aria-labelledby="bg-h">
+    <div class="wrap bg-grid">
+      <figure class="portrait" style="margin:0">
+        <img src="img-david-portrait.jpg" alt="David Greenfader" width="660" height="825" loading="lazy">
+        <figcaption><b>David Greenfader</b><span>Founder, GreenGo Ventures</span></figcaption>
+      </figure>
+      <div class="bio">
+        <p class="label">Background</p>
+        <h2 id="bg-h" class="h2">Where the relationships come from</h2>
+        <p class="lede">Fourteen years in resilient power and EV charging. Eighteen before that in executive search.</p>
+        <ol class="career" reversed>
+          <li>
+            <span class="when">From 2023</span>
+            <div><div class="co"><img src="logos-inductev.png" alt="InductEV" style="--h:20px" width="347" height="52"></div>
+              <p class="role">Chief Business Development Officer</p><p>Wireless charging for fleets.</p></div>
+          </li>
+          <li>
+            <span class="when">After Beam</span>
+            <div><div class="co"><img src="logos-wave.svg" alt="WAVE" style="--h:30px" width="53" height="25"></div>
+              <p class="role">Ports and trucks, then strategic partnerships</p><p>First high-power wireless charging under an electric terminal-tractor fleet.</p></div>
+          </li>
+          <li>
+            <span class="when">2012 to 2021</span>
+            <div><div class="co"><img src="logos-beam.svg" alt="Beam Global" style="--h:30px" width="99" height="58"><span class="chip">formerly Envision Solar</span></div>
+              <p class="role">Vice President of Business Development</p><p>Off-grid solar EV charging for city, state and federal buyers.</p></div>
+          </li>
+          <li>
+            <span class="when">Before cleantech</span>
+            <div><div class="co"><b>The Human Capital Group</b></div>
+              <p class="role">Founder</p><p>Contingency executive search, eighteen years.</p></div>
+          </li>
+        </ol>
+        <p class="team"><b>Geoffrey Greenfader</b>, Chief Operating Officer, runs operations and contracts.</p>
+        <div class="facts">
+          <span class="chip">BA, USC</span>
+          <span class="chip">Speaker, Lake Tahoe Electric Transportation Forum</span>
+          <span class="chip">Speaker, Electric Trucking Conference</span>
+          <span class="chip">Los Angeles</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="band contact solo" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="contact-head">
+        <p class="label">Contact</p>
+        <h2 id="contact-h" class="h2">Schedule a call</h2>
+        <p class="lede">Twenty minutes to see if there is a fit.</p>
+      </div>
+      <!-- CALENDAR: when the Calendly link exists, add a second .panel here with the inline widget. See CONFIG.md. -->
+      <div class="contact-grid one">
+
+        <div class="panel">
+          <div class="mailbox">
+            <p class="mail-lede">Email David with a line on what you are building. He replies within one business day.</p>
+            <a class="btn btn-primary" href="mailto:david@greengoventures.com?subject=Intro%20call%20with%20GreenGo%20Ventures">Email David <span class="arr" aria-hidden="true">&rarr;</span></a>
+            <p class="direct"><span>david@greengoventures.com</span><br><span>424.224.7016</span></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="fbrand"><img src="img-greengo-mark.png" alt="" width="257" height="168">GreenGo Ventures</span>
+    <p>GreenGo Ventures, LLC. Rancho Palos Verdes, California. <span style="color:var(--snow)">david@greengoventures.com</span></p>
+    <a href="https://www.linkedin.com/in/david-greenfader/" rel="noopener">LinkedIn</a>
+    <p class="credits">Photos: GreenGo Ventures and Southern Beams Builds. EV ARC highway photo by Mavila97, CC BY-SA 4.0. Logos belong to their owners.</p>
+  </div>
+</footer>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="x" type="button" aria-label="Close">&times;</button>
+  <button class="prev" type="button" aria-label="Previous photo">&larr;</button>
+  <button class="next" type="button" aria-label="Next photo">&rarr;</button>
+  <img alt="">
+  <p></p>
+</div>
+
+<script>
+(function () {
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('solid', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+
+  var btn = document.querySelector('.menu-btn'), menu = document.getElementById('nav-menu');
+  function setOpen(o) { menu.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); btn.textContent = o ? 'Close' : 'Menu'; if (o) nav.classList.add('solid'); }
+  btn.addEventListener('click', function () { setOpen(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+
+  var hub = document.querySelector('.hub');
+  if (hub && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { hub.classList.toggle('on', e.isIntersecting); });
+    }, { threshold: 0.2 });
+    io.observe(hub);
+  }
+
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('#gallery .tile'));
+  var lb = document.getElementById('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('p'), idx = 0, last = null;
+  function show(i) { idx = (i + tiles.length) % tiles.length; var t = tiles[idx]; lbImg.src = t.getAttribute('data-full'); lbImg.alt = t.querySelector('img').alt; lbCap.textContent = t.getAttribute('data-cap'); }
+  function open(i) { last = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
+  function close() { lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+  tiles.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
+  lb.querySelector('.x').addEventListener('click', close);
+  lb.querySelector('.prev').addEventListener('click', function () { show(idx - 1); });
+  lb.querySelector('.next').addEventListener('click', function () { show(idx + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.hidden) { if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); }
+    else if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setOpen(false); btn.focus(); }
+  });
+
+})();
+</script>
+</body>
+</html>
