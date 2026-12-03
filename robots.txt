@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://greengoventures.com/sitemap.xml
